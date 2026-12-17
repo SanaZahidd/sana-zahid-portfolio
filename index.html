@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sana Zahid — Full Stack Developer</title>
+<meta name="claude:search" content="Portfolio site for Sana Zahid, a full stack developer specializing in ERP, POS and eCommerce platforms. Built as a single React page with a light paper background, indigo accent and serif display type, it shows her experience, skills, and project cards for CloudPOS, a distributor management system, and an AI restaurant assistant. Resembles a developer/engineer personal portfolio or resume microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a10; --bg-elev:#131320; --bg-card:#161624;
+    --line:#2c2c40; --line-soft:#1f1f30;
+    --text:#f1f0f7; --text-dim:#aeabc4; --text-faint:#726f8c;
+    --accent:#8b7bff; --accent-soft:#241f45; --accent-strong:#ad9fff;
+    --warn:#ffb258; --warn-soft:#3a2a14;
+    --ink:#f1f0f7; --ink-elev:#0d0d16;
+    --display:'Fraunces',serif; --body:'Work Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal, .hero-inner>*, .hero-panel{ opacity:1!important; transform:none!important; }
+  }
+  html,body{margin:0;padding:0;color:var(--text);font-family:var(--body);}
+  body{
+    background-color:var(--bg);
+    background-image:radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.4px);
+    background-size:26px 26px;
+    background-position:-6px -6px;
+  }
+  body::before{ content:''; position:fixed; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--accent), var(--warn)); z-index:60; }
+  #root{min-height:100%;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const e = React.createElement;
+
+/* ---------- Data (from Sana Zahid's resume) ---------- */
+
+const PROFILE = {
+  name: "Sana Zahid",
+  title: "Full Stack Developer & Project Manager",
+  tagline: "I build ERP, POS and eCommerce platforms that connect storefronts, warehouses and marketplaces into one working system.",
+  phone: "+92 322 5928402",
+  email: "sanazahid979@gmail.com",
+  linkedin: "https://www.linkedin.com/in/sana-zahid-94a74b212",
+  location: "Gujrat, Pakistan",
+};
+
+const SKILL_GROUPS = [
+  { label: "Frontend", items: ["HTML5", "CSS3", "Bootstrap", "JavaScript", "jQuery", "AJAX", "Angular"] },
+  { label: "Backend", items: ["PHP (CodeIgniter)", "Node.js", "Python"] },
+  { label: "Databases", items: ["MySQL", "MongoDB"] },
+  { label: "AI & ML", items: ["NLP", "OpenAI API"] },
+  { label: "APIs & Integrations", items: ["RESTful APIs", "Shopify API", "Daraz API", "Facebook Catalog API", "Shipping APIs"] },
+  { label: "Tools", items: ["Git", "Postman", "Microsoft Office", "XML"] },
+];
+
+const CORE_COMPETENCIES = [
+  "ERP & POS Development", "REST API Development", "eCommerce Integration",
+  "Database Optimization", "Inventory & Order Management", "Project Management",
+  "Team Leadership", "Performance Optimization",
+];
+
+const EXPERIENCE = [
+  {
+    role: "Full Stack Developer",
+    org: "NetsTech Software Solutions",
+    period: "April 2023 — Present",
+    points: [
+      "Develop scalable ERP and eCommerce applications using PHP (CodeIgniter) and Node.js.",
+      "Build Angular-based responsive interfaces using JavaScript, jQuery and AJAX.",
+      "Design and implement RESTful APIs across product, order and reporting modules.",
+      "Integrate Shopify, Daraz, Facebook Catalog, ePlaza and shipping provider APIs.",
+      "Build modules for product management, inventory, sales, purchasing, order processing and reporting.",
+      "Optimize MySQL queries and improve application performance.",
+      "Gather requirements, manage timelines, coordinate developers and deliver projects.",
+    ],
+  },
+];
+
+const PROJECTS = [
+  {
+    name: "CloudPOS Software",
+    tag: "ERP & POS",
+    icon: "pos",
+    desc: "A complete ERP & POS solution covering products, inventory, purchasing, sales, suppliers and customers, with Shopify, Daraz and Facebook Catalog integrations, automated order lifecycle, shipping, tracking and database optimization.",
+    stack: ["PHP", "CodeIgniter", "MySQL", "REST APIs"],
+  },
+  {
+    name: "Distributor Management System",
+    tag: "Supply Chain",
+    icon: "truck",
+    desc: "Distributor management with purchase orders, stock allocation, warehouse transfers, inventory distribution and real-time stock reporting.",
+    stack: ["PHP", "MySQL", "REST APIs"],
+  },
+  {
+    name: "Festival Management System",
+    tag: "Full Stack",
+    icon: "calendar",
+    desc: "Full-stack application for festivals, vendors and users, with registration, scheduling, feedback and sentiment analysis.",
+    stack: ["Angular", "Node.js", "MongoDB"],
+  },
+  {
+    name: "Car Rental Software",
+    tag: "Operations",
+    icon: "car",
+    desc: "Booking, reservation, billing, vehicle management and customer management modules, with reporting across the rental lifecycle.",
+    stack: ["PHP", "MySQL"],
+  },
+  {
+    name: "AI Prediction Model",
+    tag: "Machine Learning",
+    icon: "cpu",
+    desc: "Python-based machine learning model covering preprocessing, training, evaluation and prediction.",
+    stack: ["Python", "ML"],
+  },
+  {
+    name: "ePlaza Marketplace Integration",
+    tag: "Integration",
+    icon: "store",
+    desc: "Integrated the core ERP with the ePlaza marketplace for products, sellers, orders, pricing, returns and profit synchronization through REST APIs.",
+    stack: ["REST APIs", "PHP", "MySQL"],
+  },
+  {
+    name: "PlatePilot",
+    tag: "AI Assistant",
+    icon: "chat",
+    desc: "An AI-powered restaurant recommendation and ordering desktop app with an NLP chatbot for cuisine, budget, diet, allergen and spice preferences, a rule-based recommendation engine with optional OpenAI integration, and natural-language ordering over a three-layer (GUI / logic / database) architecture.",
+    stack: ["Python", "PySide6", "MySQL", "NLP", "OpenAI API"],
+    featured: true,
+  },
+];
+
+const ICON_PATHS = {
+  pos: [
+    ['rect', { x: 3, y: 4, width: 18, height: 13, rx: 2 }],
+    ['path', { d: 'M8 21h8M12 17v4' }],
+  ],
+  truck: [
+    ['path', { d: 'M3 7h11v9H3z' }],
+    ['path', { d: 'M14 10h4l3 3v3h-7z' }],
+    ['circle', { cx: 7, cy: 18, r: 1.6 }],
+    ['circle', { cx: 17, cy: 18, r: 1.6 }],
+  ],
+  calendar: [
+    ['rect', { x: 3, y: 5, width: 18, height: 16, rx: 2 }],
+    ['path', { d: 'M16 3v4M8 3v4M3 11h18' }],
+  ],
+  car: [
+    ['path', { d: 'M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11' }],
+    ['rect', { x: 3, y: 11, width: 18, height: 6, rx: 2 }],
+    ['circle', { cx: 7.5, cy: 17, r: 1.5 }],
+    ['circle', { cx: 16.5, cy: 17, r: 1.5 }],
+  ],
+  cpu: [
+    ['rect', { x: 7, y: 7, width: 10, height: 10, rx: 1 }],
+    ['rect', { x: 3, y: 10, width: 2, height: 4 }],
+    ['rect', { x: 19, y: 10, width: 2, height: 4 }],
+    ['rect', { x: 10, y: 3, width: 4, height: 2 }],
+    ['rect', { x: 10, y: 19, width: 4, height: 2 }],
+  ],
+  store: [
+    ['path', { d: 'M3 9l1-4h16l1 4' }],
+    ['path', { d: 'M4 9v10h16V9' }],
+    ['path', { d: 'M9 19v-5h6v5' }],
+  ],
+  code: [
+    ['path', { d: 'M8 6L3 12l5 6' }],
+    ['path', { d: 'M16 6l5 6-5 6' }],
+    ['path', { d: 'M13.5 4l-3 16' }],
+  ],
+  briefcase: [
+    ['rect', { x: 3, y: 8, width: 18, height: 11, rx: 2 }],
+    ['path', { d: 'M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' }],
+    ['path', { d: 'M3 13h18' }],
+  ],
+  chat: [
+    ['path', { d: 'M21 11.5a8.4 8.4 0 0 1-8.9 8.4c-1.2 0-2.3-.2-3.4-.7L3 21l1.8-5.3A8.4 8.4 0 1 1 21 11.5z' }],
+  ],
+};
+
+function Icon({ name }) {
+  const parts = ICON_PATHS[name] || [];
+  return e('svg', { className: 'icon', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' },
+    parts.map(([tag, props], i) => e(tag, { key: i, ...props }))
+  );
+}
+
+function Avatar() {
+  return e('svg', { className: 'avatar-art', viewBox: '0 0 120 120', 'aria-hidden': 'true' },
+    e('defs', null,
+      e('linearGradient', { id: 'avatarGrad', x1: '0', y1: '0', x2: '1', y2: '1' },
+        e('stop', { offset: '0%', stopColor: '#5b3df0' }),
+        e('stop', { offset: '100%', stopColor: '#b5631f' })
+      )
+    ),
+    e('circle', { cx: 60, cy: 60, r: 58, fill: 'url(#avatarGrad)' }),
+    e('circle', { cx: 60, cy: 60, r: 58, fill: 'none', stroke: '#ffffff', strokeOpacity: 0.22, strokeWidth: 1.5 }),
+    e('text', { x: 60, y: 73, textAnchor: 'middle', fontFamily: "'Fraunces', serif", fontSize: 40, fontWeight: 600, fill: '#ffffff' }, 'SZ')
+  );
+}
+
+const EDUCATION = {
+  degree: "Bachelor of Computer Science",
+  school: "University of Central Punjab",
+  period: "2018 — 2022",
+  detail: "CGPA: 3.70",
+};
+
+const PROFESSIONAL_SKILLS = [
+  "Communication", "Leadership", "Team Collaboration", "Project Management",
+  "Time Management", "Problem Solving", "Technical Communication", "Team Mentoring", "Critical Thinking",
+];
+
+/* ---------- Small building blocks ---------- */
+
+function SectionHeading({ kicker, title }) {
+  return e('div', { className: 'section-heading' },
+    e('span', { className: 'kicker' }, kicker),
+    e('h2', null, title)
+  );
+}
+
+function Pill({ children, tone }) {
+  return e('span', { className: 'pill' + (tone ? ' pill-' + tone : '') }, children);
+}
+
+function Nav() {
+  const [open, setOpen] = React.useState(false);
+  const links = [
+    ['#about', 'About'],
+    ['#experience', 'Experience'],
+    ['#projects', 'Projects'],
+    ['#skills', 'Skills'],
+    ['#contact', 'Contact'],
+  ];
+  return e(React.Fragment, null,
+    e('header', { className: 'nav' },
+      e('div', { className: 'nav-inner' },
+        e('a', { href: '#top', className: 'brand', onClick: () => setOpen(false) },
+          e('span', { className: 'brand-mark' }, 'SZ'),
+          e('span', { className: 'brand-name' }, 'Sana Zahid')
+        ),
+        e('nav', { className: 'nav-links' },
+          links.map(([href, label]) => e('a', { key: href, href }, label))
+        ),
+        e('a', { className: 'btn btn-ghost nav-cta', href: 'mailto:' + PROFILE.email }, 'Get in touch'),
+        e('button', {
+          className: 'nav-toggle', onClick: () => setOpen((o) => !o),
+          'aria-label': 'Toggle menu', 'aria-expanded': open, type: 'button',
+        }, e('span', { className: open ? 'bar bar-1 open' : 'bar bar-1' }), e('span', { className: open ? 'bar bar-2 open' : 'bar bar-2' }), e('span', { className: open ? 'bar bar-3 open' : 'bar bar-3' }))
+      )
+    ),
+    open && e('div', { className: 'nav-mobile' },
+      links.map(([href, label]) => e('a', { key: href, href, onClick: () => setOpen(false) }, label)),
+      e('a', { className: 'btn btn-primary', href: 'mailto:' + PROFILE.email, onClick: () => setOpen(false) }, 'Get in touch')
+    )
+  );
+}
+
+function Hero() {
+  return e('section', { className: 'hero', id: 'top' },
+    e('div', { className: 'hero-inner' },
+      e('div', { className: 'hero-id' },
+        e(Avatar),
+        e('div', null,
+          e('div', { className: 'hero-id-name' }, PROFILE.name),
+          e('div', { className: 'hero-id-role' }, PROFILE.title)
+        )
+      ),
+      e('div', { className: 'eyebrow-tags' },
+        e('span', { className: 'eyebrow-tag' }, e(Icon, { name: 'code' }), 'Full Stack Developer'),
+        e('span', { className: 'eyebrow-tag' }, e(Icon, { name: 'pos' }), 'ERP / POS'),
+        e('span', { className: 'eyebrow-tag' }, e(Icon, { name: 'store' }), 'eCommerce')
+      ),
+      e('h1', null, 'Hi, I\u2019m ', e('span', { className: 'accent-text' }, 'Sana Zahid'), '.'),
+      e('p', { className: 'hero-lede' }, PROFILE.tagline),
+      e('div', { className: 'hero-actions' },
+        e('a', { className: 'btn btn-primary', href: '#projects' }, 'View projects'),
+        e('a', { className: 'btn btn-ghost', href: PROFILE.linkedin, target: '_blank', rel: 'noopener' }, 'LinkedIn \u2197')
+      ),
+      e('div', { className: 'hero-meta' },
+        e('span', null, '\uD83D\uDCCD ', PROFILE.location),
+        e('span', null, '\u2709 ', PROFILE.email),
+        e('span', null, '\u260E ', PROFILE.phone)
+      )
+    ),
+    e('div', { className: 'hero-panel', 'aria-hidden': 'true' },
+      e('div', { className: 'code-window' },
+        e('div', { className: 'code-dots' }, e('span'), e('span'), e('span')),
+        e(PortfolioArt)
+      )
+    )
+  );
+}
+
+function PortfolioArt() {
+  return e('svg', { className: 'dashboard-art', viewBox: '0 0 320 200' },
+    /* site nav */
+    e('rect', { x: 20, y: 18, width: 64, height: 10, rx: 5, fill: '#8b7bff' }),
+    e('rect', { x: 180, y: 20, width: 26, height: 7, rx: 3.5, fill: '#2c2c40' }),
+    e('rect', { x: 216, y: 20, width: 26, height: 7, rx: 3.5, fill: '#2c2c40' }),
+    e('rect', { x: 252, y: 20, width: 26, height: 7, rx: 3.5, fill: '#2c2c40' }),
+    e('line', { x1: 20, y1: 38, x2: 300, y2: 38, stroke: '#20202f', strokeWidth: 1 }),
+
+    /* profile row */
+    e('circle', { cx: 48, cy: 76, r: 22, fill: '#241f45', stroke: '#8b7bff', strokeWidth: 2 }),
+    e('text', { x: 48, y: 82, textAnchor: 'middle', fontFamily: "'Fraunces',serif", fontWeight: 600, fontSize: 16, fill: '#ad9fff' }, 'SZ'),
+    e('circle', { className: 'status-dot', cx: 65, cy: 93, r: 5, fill: '#8fe3c7', stroke: '#0d0d16', strokeWidth: 2 }),
+    e('rect', { x: 86, y: 64, width: 130, height: 11, rx: 5.5, fill: '#f1f0f7' }),
+    e('rect', { x: 86, y: 83, width: 90, height: 8, rx: 4, fill: '#726f8c' }),
+
+    /* CTA buttons */
+    e('rect', { x: 20, y: 112, width: 108, height: 30, rx: 15, fill: '#8b7bff' }),
+    e('rect', { x: 44, y: 124, width: 60, height: 6, rx: 3, fill: '#ffffff', fillOpacity: 0.92 }),
+    e('rect', { x: 136, y: 112, width: 108, height: 30, rx: 15, fill: 'none', stroke: '#33334a', strokeWidth: 1.5 }),
+    e('rect', { x: 160, y: 124, width: 60, height: 6, rx: 3, fill: '#aeabc4' }),
+
+    /* project thumbnails */
+    [20, 118, 216].map((x, i) => e('g', { key: i },
+      e('rect', { x, y: 156, width: 84, height: 30, rx: 8, fill: '#15151f', stroke: '#242438' }),
+      e('circle', { cx: x + 14, cy: 171, r: 4, fill: i === 1 ? '#ffb258' : '#8b7bff' }),
+      e('rect', { x: x + 26, y: 167, width: 46, height: 8, rx: 4, fill: '#2c2c40' })
+    ))
+  );
+}
+
+function About() {
+  return e('section', { className: 'section', id: 'about' },
+    e(SectionHeading, { kicker: '01 — About', title: 'Shipping complete software, end to end' }),
+    e('div', { className: 'about-grid' },
+      e('p', { className: 'about-copy reveal' },
+        'Results-driven full stack developer and project manager with experience across PHP (CodeIgniter), Angular, Node.js, MySQL and MongoDB. I design RESTful APIs, build ERP and POS platforms, and connect them to Shopify, Daraz, Facebook Catalog and shipping providers \u2014 taking projects from requirements and architecture through to deployment and performance tuning.'
+      ),
+      e('div', { className: 'competency-card reveal' },
+        e('h3', null, 'Core competencies'),
+        e('ul', { className: 'competency-list' },
+          CORE_COMPETENCIES.map((c) => e('li', { key: c }, c))
+        )
+      )
+    )
+  );
+}
+
+function Experience() {
+  return e('section', { className: 'section', id: 'experience' },
+    e(SectionHeading, { kicker: '02 — Experience', title: 'Where I\u2019ve worked' }),
+    e('div', { className: 'timeline' },
+      EXPERIENCE.map((job) => e('div', { className: 'timeline-item reveal', key: job.org },
+        e('div', { className: 'timeline-dot' }),
+        e('div', { className: 'timeline-card' },
+          e('div', { className: 'timeline-head' },
+            e('h3', null, e('span', { className: 'timeline-icon' }, e(Icon, { name: 'briefcase' })), job.role),
+            e('span', { className: 'timeline-period' }, job.period)
+          ),
+          e('p', { className: 'timeline-org' }, job.org),
+          e('ul', null, job.points.map((p, i) => e('li', { key: i }, p)))
+        )
+      ))
+    )
+  );
+}
+
+function ProjectCard({ p }) {
+  return e('article', { className: 'project-card reveal' + (p.featured ? ' project-featured' : '') },
+    e('div', { className: 'project-icon' }, e(Icon, { name: p.icon })),
+    e('div', { className: 'project-top' },
+      e(Pill, { tone: p.featured ? 'accent' : null }, p.tag),
+      p.featured && e(Pill, { tone: 'warn' }, 'Featured')
+    ),
+    e('h3', null, p.name),
+    e('p', null, p.desc),
+    e('div', { className: 'stack-row' },
+      p.stack.map((s) => e('span', { className: 'stack-chip', key: s }, s))
+    )
+  );
+}
+
+function Projects() {
+  return e('section', { className: 'section', id: 'projects' },
+    e(SectionHeading, { kicker: '03 — Selected work', title: 'Projects' }),
+    e('div', { className: 'project-grid' },
+      PROJECTS.map((p) => e(ProjectCard, { p, key: p.name }))
+    )
+  );
+}
+
+function Skills() {
+  return e('section', { className: 'section', id: 'skills' },
+    e(SectionHeading, { kicker: '04 — Toolbox', title: 'Skills' }),
+    e('div', { className: 'skills-grid' },
+      SKILL_GROUPS.map((g) => e('div', { className: 'skill-card reveal', key: g.label },
+        e('h3', null, g.label),
+        e('div', { className: 'stack-row' },
+          g.items.map((it) => e('span', { className: 'stack-chip', key: it }, it))
+        )
+      ))
+    ),
+    e('div', { className: 'soft-skills' },
+      e('h3', null, 'Working style'),
+      e('div', { className: 'stack-row' },
+        PROFESSIONAL_SKILLS.map((s) => e('span', { className: 'stack-chip stack-chip-soft', key: s }, s))
+      )
+    )
+  );
+}
+
+function EducationSection() {
+  return e('section', { className: 'section', id: 'education' },
+    e(SectionHeading, { kicker: '05 — Education', title: 'Education' }),
+    e('div', { className: 'edu-card reveal' },
+      e('h3', null, EDUCATION.degree),
+      e('p', { className: 'timeline-org' }, EDUCATION.school),
+      e('div', { className: 'edu-meta' },
+        e('span', null, EDUCATION.period),
+        e('span', { className: 'edu-dot' }, '\u2022'),
+        e('span', null, EDUCATION.detail)
+      )
+    )
+  );
+}
+
+function Contact() {
+  return e('section', { className: 'section contact-section', id: 'contact' },
+    e('div', { className: 'contact-card reveal' },
+      e('div', null,
+        e('h2', null, 'Let\u2019s build something.'),
+        e('p', null, 'Open to full stack, ERP/POS and integration-focused roles and projects.')
+      ),
+      e('div', { className: 'contact-actions' },
+        e('a', { className: 'btn btn-primary', href: 'mailto:' + PROFILE.email }, 'Email me'),
+        e('a', { className: 'btn btn-ghost', href: PROFILE.linkedin, target: '_blank', rel: 'noopener' }, 'Connect on LinkedIn')
+      )
+    )
+  );
+}
+
+function Footer() {
+  return e('footer', { className: 'footer' },
+    e('span', null, '\u00A9 ', new Date().getFullYear(), ' ', PROFILE.name),
+    e('span', null, PROFILE.phone, ' \u00B7 ', PROFILE.email)
+  );
+}
+
+function App() {
+  React.useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('in-view'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  return e(React.Fragment, null,
+    e(Nav),
+    e(Hero),
+    e('main', null,
+      e(About),
+      e(Experience),
+      e(Projects),
+      e(Skills),
+      e(EducationSection),
+      e(Contact)
+    ),
+    e(Footer)
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(e(App));
+</script>
+
+<style>
+/* ===== Base ===== */
+body{ line-height:1.55; }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3{ font-family:var(--display); color:var(--text); margin:0; letter-spacing:-0.01em; text-wrap:balance; }
+p{ margin:0; color:var(--text-dim); }
+ul{ margin:0; padding:0; list-style:none; }
+
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:999px; font-weight:600; font-size:0.95rem; border:1px solid transparent; transition:transform .15s ease, border-color .15s ease, background .15s ease; }
+.btn:hover{ transform:translateY(-1px); }
+.btn-primary{ background:var(--accent); color:#ffffff; }
+.btn-primary:hover{ background:var(--accent-strong); }
+.btn-ghost{ border-color:var(--line); color:var(--text); }
+.btn-ghost:hover{ border-color:var(--accent); color:var(--accent-strong); }
+
+.section-heading{ margin-bottom:36px; }
+.kicker{ font-family:var(--mono); font-size:0.8rem; color:var(--accent-strong); letter-spacing:0.08em; text-transform:uppercase; display:inline-flex; align-items:center; gap:9px; }
+.kicker::before{ content:''; width:18px; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--accent), var(--warn)); }
+.section-heading h2{ font-size:clamp(1.5rem, 2.5vw, 2rem); margin-top:10px; }
+
+.pill{ display:inline-block; padding:4px 12px; border-radius:999px; font-family:var(--mono); font-size:0.72rem; letter-spacing:0.03em; background:var(--bg-elev); color:var(--text-faint); border:1px solid var(--line); }
+.pill-accent{ background:var(--accent-soft); color:var(--accent-strong); border-color:#3d3566; }
+.pill-warn{ background:var(--warn-soft); color:var(--warn); border-color:#5a4220; }
+
+.stack-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.stack-chip{ font-family:var(--mono); font-size:0.78rem; padding:5px 11px; border-radius:7px; background:var(--bg); border:1px solid var(--line-soft); color:var(--text-dim); }
+.stack-chip-soft{ background:transparent; }
+
+/* ===== Nav ===== */
+.nav{ position:sticky; top:0; z-index:20; background:rgba(10,10,16,0.78); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft); }
+.nav-inner{ max-width:1120px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.brand{ display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:1.05rem; }
+.brand-mark{ display:grid; place-items:center; width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg, var(--accent), var(--accent-strong)); color:#ffffff; font-size:0.85rem; font-weight:800; }
+.nav-links{ display:flex; gap:28px; font-size:0.92rem; color:var(--text-dim); }
+.nav-links a:hover{ color:var(--accent-strong); }
+.nav-cta{ padding:9px 18px; font-size:0.85rem; }
+
+.nav-toggle{ display:none; width:38px; height:38px; border-radius:9px; border:1px solid var(--line); background:transparent; cursor:pointer; align-items:center; justify-content:center; flex-direction:column; gap:4px; flex:none; }
+.nav-toggle .bar{ width:16px; height:2px; background:var(--text); border-radius:2px; transition:transform .15s ease, opacity .15s ease; }
+.nav-toggle .bar-1.open{ transform:translateY(6px) rotate(45deg); }
+.nav-toggle .bar-2.open{ opacity:0; }
+.nav-toggle .bar-3.open{ transform:translateY(-6px) rotate(-45deg); }
+
+.nav-mobile{ display:none; }
+
+@media (max-width:760px){
+  .nav-links{ display:none; }
+  .nav-cta{ display:none; }
+  .nav-toggle{ display:flex; }
+  .nav-mobile{ display:flex; flex-direction:column; gap:2px; padding:8px 24px 20px; background:var(--bg); border-bottom:1px solid var(--line-soft); }
+  .nav-mobile a{ padding:11px 4px; font-size:0.96rem; color:var(--text-dim); border-bottom:1px solid var(--line-soft); }
+  .nav-mobile a:last-child{ border-bottom:none; }
+  .nav-mobile a:hover{ color:var(--accent-strong); }
+  .nav-mobile .btn{ margin-top:12px; justify-content:center; }
+}
+
+/* ===== Hero ===== */
+.hero{ position:relative; max-width:1120px; margin:0 auto; padding:72px 24px 48px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; overflow:visible; }
+.hero::before{
+  content:''; position:absolute; inset:-60px -20px auto -20px; height:460px; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(380px 380px at 82% 8%, rgba(139,123,255,0.28), transparent 70%),
+    radial-gradient(320px 320px at 10% 55%, rgba(255,178,88,0.16), transparent 70%);
+  filter:blur(6px);
+}
+.eyebrow{ font-family:var(--mono); color:var(--text-faint); font-size:0.85rem; letter-spacing:0.04em; }
+.eyebrow-tags{ display:flex; flex-wrap:wrap; gap:9px; }
+.eyebrow-tag{ display:inline-flex; align-items:center; gap:7px; padding:6px 13px 6px 10px; border-radius:999px; background:var(--accent-soft); border:1px solid #3d3566; color:var(--accent-strong); font-family:var(--mono); font-size:0.78rem; letter-spacing:0.02em; }
+.eyebrow-tag .icon{ width:14px; height:14px; }
+.hero h1{ font-size:clamp(2.2rem, 5vw, 3.4rem); margin-top:14px; line-height:1.08; }
+.accent-text{ background:linear-gradient(100deg, var(--accent-strong), var(--warn)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero-lede{ margin-top:20px; font-size:1.08rem; max-width:48ch; }
+.hero-actions{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+.hero-meta{ display:flex; gap:22px; margin-top:36px; flex-wrap:wrap; font-size:0.86rem; color:var(--text-faint); }
+
+.hero-id{ display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+.avatar-art{ width:60px; height:60px; border-radius:50%; flex:none; box-shadow:0 0 0 3px rgba(139,123,255,0.18), 0 12px 28px -10px rgba(139,123,255,0.55); }
+.hero-id-name{ font-family:var(--display); font-weight:600; font-size:1.05rem; color:var(--text); }
+.hero-id-role{ font-size:0.86rem; color:var(--text-faint); margin-top:2px; }
+
+.hero-panel{ display:flex; justify-content:center; }
+.code-window{ width:100%; max-width:420px; background:var(--ink-elev); border:1px solid #302a40; border-radius:14px; box-shadow:0 24px 50px -24px rgba(33,24,10,0.35); overflow:hidden; }
+.code-dots{ display:flex; gap:7px; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.08); }
+.code-dots span{ width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.18); }
+.code-dots span:nth-child(1){ background:#f2726b; } .code-dots span:nth-child(2){ background:#f2b155; } .code-dots span:nth-child(3){ background:#8fe3c7; }
+.dashboard-art{ display:block; width:100%; height:auto; padding:18px 6px 8px; }
+
+@media (max-width:860px){ .hero{ grid-template-columns:1fr; padding-top:48px; } .hero-panel{ order:-1; } }
+
+/* ===== Sections ===== */
+.section{ max-width:1120px; margin:0 auto; padding:64px 24px; border-top:1px solid var(--line-soft); }
+
+.about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start; }
+.about-copy{ font-size:1.05rem; max-width:56ch; }
+.competency-card{ background:var(--bg-card); border:1px solid var(--line); border-radius:14px; padding:24px 26px; transition:border-color .15s ease, box-shadow .15s ease; }
+.competency-card:hover{ border-color:#3d3566; box-shadow:0 16px 32px -24px rgba(139,123,255,0.4); }
+.competency-card h3{ font-size:1rem; margin-bottom:14px; }
+.competency-list li{ position:relative; padding-left:18px; margin-bottom:9px; color:var(--text-dim); font-size:0.93rem; }
+.competency-list li::before{ content:''; position:absolute; left:0; top:8px; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+@media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+
+/* ===== Timeline ===== */
+.timeline{ display:flex; flex-direction:column; gap:10px; }
+.timeline-item{ display:grid; grid-template-columns:20px 1fr; gap:20px; }
+.timeline-dot{ width:12px; height:12px; margin-top:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+.timeline-card{ background:var(--bg-card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:8px; transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.timeline-card:hover{ border-color:#3d3566; box-shadow:0 18px 36px -26px rgba(139,123,255,0.4); transform:translateY(-2px); }
+.timeline-head{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }
+.timeline-head h3{ font-size:1.15rem; display:inline-flex; align-items:center; gap:10px; }
+.timeline-icon{ width:30px; height:30px; border-radius:8px; background:var(--accent-soft); color:var(--accent-strong); display:inline-grid; place-items:center; flex:none; }
+.timeline-icon .icon{ width:16px; height:16px; }
+.timeline-period{ font-family:var(--mono); font-size:0.8rem; color:var(--text-faint); }
+.timeline-org{ color:var(--accent-strong); font-weight:600; margin-top:4px; font-size:0.95rem; }
+.timeline-card ul{ margin-top:16px; display:flex; flex-direction:column; gap:9px; }
+.timeline-card li{ position:relative; padding-left:18px; color:var(--text-dim); font-size:0.94rem; }
+.timeline-card li::before{ content:'\\2192'; position:absolute; left:0; color:var(--accent); font-size:0.8rem; top:2px; }
+
+/* ===== Projects ===== */
+.project-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; }
+.project-card{ background:var(--bg-card); border:1px solid var(--line); border-radius:14px; padding:26px; display:flex; flex-direction:column; transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+.project-card:hover{ border-color:#4b3f8a; transform:translateY(-3px); box-shadow:0 20px 40px -22px rgba(139,123,255,0.45); }
+.project-featured{ grid-column:1 / -1; background:linear-gradient(160deg, var(--bg-card), var(--accent-soft) 160%); border-color:#3d3566; }
+.project-featured:hover{ border-color:#5a4bb0; }
+.project-icon{ width:40px; height:40px; border-radius:10px; background:var(--accent-soft); color:var(--accent-strong); display:grid; place-items:center; margin-bottom:16px; }
+.icon{ width:20px; height:20px; }
+.project-top{ display:flex; gap:8px; margin-bottom:14px; }
+.project-card h3{ font-size:1.12rem; margin-bottom:10px; }
+.project-card p{ font-size:0.93rem; }
+@media (max-width:760px){ .project-grid{ grid-template-columns:1fr; } }
+
+/* ===== Skills ===== */
+.skills-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+.skill-card{ background:var(--bg-card); border:1px solid var(--line); border-radius:14px; padding:22px; transition:border-color .15s ease, box-shadow .15s ease; }
+.skill-card:hover{ border-color:#3d3566; box-shadow:0 16px 32px -24px rgba(139,123,255,0.4); }
+.skill-card h3{ font-size:0.98rem; color:var(--accent-strong); }
+.soft-skills{ margin-top:18px; background:var(--bg-elev); border:1px dashed var(--line); border-radius:14px; padding:22px; }
+.soft-skills h3{ font-size:0.98rem; }
+@media (max-width:860px){ .skills-grid{ grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:560px){ .skills-grid{ grid-template-columns:1fr; } }
+
+/* ===== Education ===== */
+.edu-card{ background:var(--bg-card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; }
+.edu-card h3{ font-size:1.1rem; }
+.edu-meta{ display:flex; gap:10px; align-items:center; margin-top:10px; font-family:var(--mono); font-size:0.85rem; color:var(--text-faint); }
+.edu-dot{ color:var(--line); }
+
+/* ===== Contact ===== */
+.contact-section{ padding-bottom:40px; }
+.contact-card{ position:relative; overflow:hidden; background:linear-gradient(135deg, var(--bg-card), var(--accent-soft)); border:1px solid #3d3566; border-radius:20px; padding:44px 40px; display:flex; justify-content:space-between; align-items:center; gap:30px; flex-wrap:wrap; box-shadow:0 30px 60px -36px rgba(139,123,255,0.5); }
+.contact-card::after{ content:''; position:absolute; right:-80px; top:-80px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle, rgba(255,178,88,0.22), transparent 70%); pointer-events:none; }
+.contact-card h2{ font-size:1.6rem; }
+.contact-card p{ margin-top:8px; }
+.contact-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+
+.footer{ max-width:1120px; margin:0 auto; padding:28px 24px 40px; display:flex; justify-content:space-between; color:var(--text-faint); font-size:0.82rem; flex-wrap:wrap; gap:10px; }
+
+/* ===== Responsive refinements ===== */
+@media (max-width:640px){
+  .contact-card{ flex-direction:column; align-items:flex-start; padding:34px 26px; }
+  .contact-actions{ width:100%; }
+  .contact-actions .btn{ flex:1; justify-content:center; }
+}
+@media (max-width:480px){
+  .nav-inner{ padding:14px 18px; }
+  .brand-name{ display:none; }
+  .hero{ padding:40px 18px 36px; gap:36px; }
+  .hero-actions .btn{ flex:1; justify-content:center; }
+  .hero-meta{ gap:12px 18px; font-size:0.8rem; }
+  .section{ padding:48px 18px; }
+  .section-heading h2{ font-size:1.35rem; }
+  .competency-card, .timeline-card, .project-card, .skill-card, .edu-card{ padding:20px; }
+  .contact-card{ padding:28px 22px; border-radius:16px; }
+  .contact-card h2{ font-size:1.3rem; }
+  .footer{ flex-direction:column; gap:6px; padding:24px 18px 34px; }
+}
+
+/* ===== Animations ===== */
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+@keyframes floatSoft{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-12px); } }
+@keyframes gradientMove{ 0%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } 100%{ background-position:0% 50%; } }
+@keyframes pulseDot{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.45; transform:scale(1.35); } }
+@keyframes dash{ from{ stroke-dashoffset:140; } to{ stroke-dashoffset:0; } }
+
+.hero-inner>*{ opacity:0; animation:fadeUp .7s ease forwards; }
+.hero-inner>*:nth-child(1){ animation-delay:.05s; }
+.hero-inner>*:nth-child(2){ animation-delay:.16s; }
+.hero-inner>*:nth-child(3){ animation-delay:.27s; }
+.hero-inner>*:nth-child(4){ animation-delay:.38s; }
+.hero-inner>*:nth-child(5){ animation-delay:.49s; }
+.hero-inner>*:nth-child(6){ animation-delay:.6s; }
+.hero-panel{ opacity:0; animation:fadeUp .8s ease .3s forwards; }
+.hero::before{ animation:floatSoft 9s ease-in-out infinite; }
+
+.accent-text{ background-size:200% auto; animation:gradientMove 5s ease infinite; }
+
+.avatar-art{ transition:transform .2s ease; }
+.hero-id:hover .avatar-art{ transform:scale(1.06) rotate(-2deg); }
+
+.status-dot{ transform-box:fill-box; transform-origin:center; animation:pulseDot 2.2s ease-in-out infinite; }
+
+.btn{ will-change:transform; }
+.btn:active{ transform:scale(0.96); }
+
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.in-view{ opacity:1; transform:translateY(0); }
+.project-grid .reveal:nth-child(2n).in-view{ transition-delay:.08s; }
+.skills-grid .reveal:nth-child(3n+2).in-view{ transition-delay:.08s; }
+.skills-grid .reveal:nth-child(3n).in-view{ transition-delay:.16s; }
+</style>
+</body>
+</html>
